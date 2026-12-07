@@ -118,7 +118,13 @@
     136.3152
    ],
    "h": 61.6291,
-   "aspect": 1.7777777777777777
+   "aspect": 1.7777777777777777,
+   "turns": [
+    "stop_12.jpg",
+    "stop_12_q1.jpg",
+    "stop_12_q2.jpg",
+    "stop_12_q3.jpg"
+   ]
   }
  ],
  "portrait": [
@@ -240,7 +246,13 @@
     131.8157
    ],
    "h": 96.0585,
-   "aspect": 0.5625
+   "aspect": 0.5625,
+   "turns": [
+    "p_stop_12.jpg",
+    "p_stop_12_q1.jpg",
+    "p_stop_12_q2.jpg",
+    "p_stop_12_q3.jpg"
+   ]
   }
  ]
 }

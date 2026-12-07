@@ -175,7 +175,8 @@
     0.0,
     6.0,
     0.0
-   ]
+   ],
+   "as": "core inner"
   },
   {
    "name": "TOWER OX ramp 2",
@@ -3429,7 +3430,7 @@
     24
    ],
    "min": [
-    188.0,
+    186.0,
     8.2,
     0.0
    ],
@@ -3445,7 +3446,7 @@
    ],
    "boxes": [
     [
-     188.0,
+     186.0,
      8.2,
      0.0,
      189.95,
@@ -3453,6 +3454,91 @@
      0.04
     ]
    ]
+  },
+  {
+   "name": "TOWER OX block 0 inner wall",
+   "layer": "core inner",
+   "type": "Boxes",
+   "color": [
+    205,
+    62,
+    24
+   ],
+   "min": [
+    186.0,
+    8.15,
+    0.0
+   ],
+   "max": [
+    189.95,
+    8.2,
+    2.2
+   ],
+   "explode_m": [
+    0,
+    0,
+    0
+   ],
+   "boxes": [
+    [
+     186.0,
+     8.15,
+     0.0,
+     189.95,
+     8.2,
+     2.2
+    ]
+   ]
+  },
+  {
+   "name": "TOWER OX ramp L fill",
+   "layer": "platforms",
+   "as": "core inner",
+   "type": "Prism",
+   "color": [
+    205,
+    62,
+    24
+   ],
+   "min": [
+    183.2,
+    14.26,
+    0.0
+   ],
+   "max": [
+    189.5,
+    15.74,
+    1.74
+   ],
+   "explode_m": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "prism": {
+    "xz": [
+     [
+      189.5,
+      0.0
+     ],
+     [
+      183.2,
+      0.0
+     ],
+     [
+      183.2,
+      1.74
+     ],
+     [
+      189.5,
+      0.017
+     ]
+    ],
+    "y": [
+     14.26,
+     15.74
+    ]
+   }
   }
  ],
  "pipe_shift_m": [
@@ -3470,6 +3556,12 @@
   "TOWER OX glass 1 small g",
   "TOWER OX glass 2 small e",
   "TOWER OX glass 2 small g",
-  "TOWER OX glass 4 small"
+  "TOWER OX glass 4 small",
+  "TOWER OX glass 2 back small",
+  "TOWER OX glass 3 small",
+  "TOWER OX glass 5 small b",
+  "TOWER OX glass 5 periscope",
+  "TOWER OX glass 5 small e",
+  "TOWER OX glass 5 small g"
  ]
 }
