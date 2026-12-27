@@ -1,0 +1,194 @@
+[
+ {
+  "file": "detail_1.svg",
+  "w": 3542,
+  "h": 1848,
+  "title": "Through the neck, west to east",
+  "note": "constructed section 1:20, details 1:5",
+  "group": "detail"
+ },
+ {
+  "file": "zoom_1.svg",
+  "w": 1730,
+  "h": 1345,
+  "title": "Ground, bridge, basement",
+  "note": "sectional perspective, close",
+  "group": "zooms"
+ },
+ {
+  "file": "zoom_2.svg",
+  "w": 1681,
+  "h": 1271,
+  "title": "Reading pit, lookout, hall",
+  "note": "sectional perspective, close",
+  "group": "zooms"
+ },
+ {
+  "file": "figures.svg",
+  "w": 1783,
+  "h": 1450,
+  "title": "Figure library",
+  "note": "people and a dog for the sections, drawn in line",
+  "group": "figures"
+ },
+ {
+  "file": "persp_a.svg",
+  "w": 1026,
+  "h": 1976,
+  "title": "Section A",
+  "note": "sectional perspective",
+  "group": "perspectives"
+ },
+ {
+  "file": "persp_b.svg",
+  "w": 1026,
+  "h": 1976,
+  "title": "Section B",
+  "note": "sectional perspective",
+  "group": "perspectives"
+ },
+ {
+  "file": "persp_p0.svg",
+  "w": 722,
+  "h": 714,
+  "title": "Level 0",
+  "note": "plan perspective",
+  "group": "planviews"
+ },
+ {
+  "file": "persp_p1.svg",
+  "w": 722,
+  "h": 714,
+  "title": "Level 1",
+  "note": "plan perspective",
+  "group": "planviews"
+ },
+ {
+  "file": "persp_p2.svg",
+  "w": 722,
+  "h": 714,
+  "title": "Level 2",
+  "note": "plan perspective",
+  "group": "planviews"
+ },
+ {
+  "file": "persp_p3.svg",
+  "w": 722,
+  "h": 714,
+  "title": "Level 3",
+  "note": "plan perspective",
+  "group": "planviews"
+ },
+ {
+  "file": "persp_p4.svg",
+  "w": 722,
+  "h": 714,
+  "title": "Level 4",
+  "note": "plan perspective",
+  "group": "planviews"
+ },
+ {
+  "file": "persp_p5.svg",
+  "w": 722,
+  "h": 714,
+  "title": "Level 5",
+  "note": "plan perspective",
+  "group": "planviews"
+ },
+ {
+  "file": "plan_0.svg",
+  "w": 754,
+  "h": 773,
+  "title": "Level 0",
+  "note": "plan, cut 1.5 m above the floor",
+  "group": "plans"
+ },
+ {
+  "file": "plan_1.svg",
+  "w": 754,
+  "h": 773,
+  "title": "Level 1",
+  "note": "plan, cut 1.5 m above the floor",
+  "group": "plans"
+ },
+ {
+  "file": "plan_2.svg",
+  "w": 754,
+  "h": 773,
+  "title": "Level 2",
+  "note": "plan, cut 1.5 m above the floor",
+  "group": "plans"
+ },
+ {
+  "file": "plan_3.svg",
+  "w": 754,
+  "h": 773,
+  "title": "Level 3",
+  "note": "plan, cut 1.5 m above the floor",
+  "group": "plans"
+ },
+ {
+  "file": "plan_4.svg",
+  "w": 754,
+  "h": 773,
+  "title": "Level 4",
+  "note": "plan, cut 1.5 m above the floor",
+  "group": "plans"
+ },
+ {
+  "file": "plan_5.svg",
+  "w": 754,
+  "h": 773,
+  "title": "Level 5",
+  "note": "plan, cut 1.5 m above the floor",
+  "group": "plans"
+ },
+ {
+  "file": "section_a.svg",
+  "w": 920,
+  "h": 2300,
+  "title": "Section A",
+  "note": "basement to roof",
+  "group": "sections"
+ },
+ {
+  "file": "section_b.svg",
+  "w": 920,
+  "h": 2300,
+  "title": "Section B",
+  "note": "basement to roof",
+  "group": "sections"
+ },
+ {
+  "file": "elevation_south.svg",
+  "w": 920,
+  "h": 2300,
+  "title": "South elevation",
+  "note": "blue is glass, dark is open",
+  "group": "elevations"
+ },
+ {
+  "file": "elevation_east.svg",
+  "w": 920,
+  "h": 2300,
+  "title": "East elevation",
+  "note": "blue is glass, dark is open",
+  "group": "elevations"
+ },
+ {
+  "file": "elevation_north.svg",
+  "w": 920,
+  "h": 2300,
+  "title": "North elevation",
+  "note": "blue is glass, dark is open",
+  "group": "elevations"
+ },
+ {
+  "file": "elevation_west.svg",
+  "w": 920,
+  "h": 2300,
+  "title": "West elevation",
+  "note": "blue is glass, dark is open",
+  "group": "elevations"
+ }
+]

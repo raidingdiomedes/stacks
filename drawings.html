@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tower: drawings</title>
+  <style>:root{--paper:#ede2ce;--ink:#3a2c22;--soft:#6a5a4c;--line:#cdbfa8}*{box-sizing:border-box}html,body{background:var(--paper);color:var(--ink);margin:0;font-family:Helvetica Neue,Helvetica,Arial,sans-serif}header{justify-content:space-between;align-items:baseline;gap:16px;padding:28px 4vw 8px;display:flex}h1{letter-spacing:.22em;text-transform:uppercase;margin:0;font-size:13px}header a{letter-spacing:.2em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:2px;font-size:11px;text-decoration:none}header a:hover{color:var(--ink)}.lead{max-width:560px;color:var(--soft);padding:0 4vw;font-size:14px;line-height:1.55}h2{letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin:44px 4vw 14px;font-size:11px;font-weight:600}.grid{gap:18px;padding:0 4vw;display:grid}.grid.plans{grid-template-columns:repeat(3,1fr)}.grid.tall{grid-template-columns:repeat(6,1fr)}.grid.persp{grid-template-columns:repeat(2,1fr);max-width:1100px;margin:0 auto}.grid.persp.wide{max-width:none;margin:0}@media (width<=900px){.grid.persp.wide{grid-template-columns:1fr}}figure{cursor:zoom-in;border:1px solid var(--line);background:#f6eedf8c;border-radius:3px;margin:0;transition:border-color .2s,background .2s}figure:hover{background:#f6eedff2;border-color:#a8977c}figure img{width:100%;height:auto;display:block}figcaption{border-top:1px solid var(--line);justify-content:space-between;gap:10px;padding:9px 12px 11px;font-size:12px;display:flex}figcaption span{color:var(--soft);text-align:right}footer{color:var(--soft);max-width:640px;padding:48px 4vw 40px;font-size:12px;line-height:1.55}#view{z-index:10;cursor:zoom-out;background:#ede2ce;justify-content:center;align-items:center;display:none;position:fixed;inset:0}#view.on{display:flex}#view{touch-action:none;overflow:hidden}#view img{cursor:grab;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;max-width:none;max-height:none;position:absolute}#view img.drag{cursor:grabbing}#view .hint{letter-spacing:.14em;text-transform:uppercase;color:var(--soft);pointer-events:none;z-index:2;background:#ede2ceeb;border-radius:3px;padding:5px 10px;font-size:10px;position:fixed;top:14px;left:50%;transform:translate(-50%)}#view .nav{z-index:2}.grid.one{grid-template-columns:1fr;max-width:1500px}#view .cap{letter-spacing:.18em;text-transform:uppercase;color:var(--soft);z-index:2;background:#ede2ceeb;border-radius:3px;padding:6px 10px;font-size:12px;position:fixed;bottom:18px;left:4vw}#view .nav{gap:8px;display:flex;position:fixed;bottom:16px;right:4vw}#view button{border:1px solid var(--line);width:34px;height:34px;color:var(--soft);cursor:pointer;background:#ede2ced9;border-radius:50%;font-size:10px}@media (width<=900px){.grid.plans{grid-template-columns:repeat(2,1fr)}.grid.tall{grid-template-columns:repeat(3,1fr)}}@media (width<=520px){.grid.plans{grid-template-columns:1fr}.grid.tall{grid-template-columns:repeat(2,1fr)}header{padding-top:20px}}</style>
+</head>
+<body>
+  <header><h1>Tower: section</h1><a href="./">Back to the model</a></header>
+  <p class="lead">A section through the east wall: the shell, the steel between the blocks, the skin and its truss. A first proposal for the construction; the details are still being worked out.</p>
+  <!-- only the detail section is shown for now (user, 2026-12-10); the other groups stay in drawings.json and come back by adding them to SHOW -->
+  <div class="grid one" id="detail"></div>
+  <div id="view"><img alt=""><div class="cap"></div><div class="hint">scroll to zoom &middot; drag to move &middot; Esc to close</div><div class="nav"><button id="v-prev" aria-label="Previous drawing">&#9664;</button><button id="v-next" aria-label="Next drawing">&#9654;</button></div></div>
+  <script>
+    const SHOW = ["detail"];
+    // zoom kept low on purpose: the construction details are not worked out yet (user, 2026-12-19)
+    const MAX_Z = 2.5;
+    fetch("drawings/drawings.json").then(r => r.json()).then(all => {
+      const list = all.filter(d => SHOW.includes(d.group));
+      const view = document.getElementById("view"), big = view.querySelector("img"), cap = view.querySelector(".cap");
+      let at = -1;
+      let z = 1, px = 0, py = 0, bw = 0, bh = 0, moved = false, grab = null;
+      const apply = () => { big.style.width = bw * z + "px"; big.style.height = bh * z + "px"; big.style.left = px + "px"; big.style.top = py + "px"; };
+      const fit = () => { const d = list[at], r = Math.min(innerWidth * .94 / d.w, innerHeight * .88 / d.h); bw = d.w * r; bh = d.h * r; z = 1; px = (innerWidth - bw) / 2; py = (innerHeight - bh) / 2; apply(); };
+      const zoomAt = (cx, cy, nz) => { nz = Math.max(1, Math.min(MAX_Z, nz)); px = cx - (cx - px) * nz / z; py = cy - (cy - py) * nz / z; z = nz; if (z === 1) { px = (innerWidth - bw) / 2; py = (innerHeight - bh) / 2; } apply(); };
+      const show = i => { at = (i + list.length) % list.length; big.src = "drawings/" + list[at].file; cap.textContent = list[at].title + "  ·  " + list[at].note; view.classList.add("on"); fit(); };
+      view.addEventListener("wheel", e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, z * Math.exp(-e.deltaY * 0.0016)); }, { passive: false });
+      view.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; grab = { x: e.clientX, y: e.clientY, px, py }; moved = false; big.classList.add("drag"); view.setPointerCapture(e.pointerId); });
+      view.addEventListener("pointermove", e => { if (!grab) return; const dx = e.clientX - grab.x, dy = e.clientY - grab.y; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; if (moved) { px = grab.px + dx; py = grab.py + dy; apply(); } });
+      view.addEventListener("pointerup", () => { grab = null; big.classList.remove("drag"); });
+      view.addEventListener("dblclick", e => { zoomAt(e.clientX, e.clientY, z > 1.5 ? 1 : MAX_Z); });
+      window.addEventListener("resize", () => { if (at >= 0) fit(); });
+      const hide = () => { view.classList.remove("on"); at = -1; };
+      list.forEach((d, i) => {
+        const f = document.createElement("figure");
+        f.innerHTML = `<img src="drawings/${d.file}" alt="${d.title}" loading="lazy" width="${d.w}" height="${d.h}"><figcaption><b>${d.title}</b><span>${d.note}</span></figcaption>`;
+        f.addEventListener("click", () => show(i));
+        document.getElementById(d.group).appendChild(f);
+      });
+      view.addEventListener("click", e => { if (e.target.closest("button") || moved || z > 1.01) return; hide(); });
+      document.getElementById("v-prev").addEventListener("click", () => show(at - 1));
+      document.getElementById("v-next").addEventListener("click", () => show(at + 1));
+      window.addEventListener("keydown", e => { if (at < 0) return; if (e.key === "Escape") hide(); else if (e.key === "ArrowRight") show(at + 1); else if (e.key === "ArrowLeft") show(at - 1); });
+    });
+  </script>
+</body>
+</html>

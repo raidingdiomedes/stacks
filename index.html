@@ -1,11 +1,17 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tower: exploded build</title>
-  <script type="module" crossorigin src="./assets/index-CWW3P-an.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-7OFLFWrw.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tower · STACKS 01</title>
+  <meta name="description" content="A building study grown from one reference image: six soft blocks, a truss and a perforated skin, built up step by step.">
+  <meta name="theme-color" content="#ede2ce">
+  <meta property="og:title" content="Tower · STACKS 01">
+  <meta property="og:description" content="A building study grown from one reference image, built up step by step.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ede2ce'/%3E%3Crect x='11' y='4' width='10' height='24' fill='%23d6421a'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/main-Dr5Tm6Rh.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/look-DeKRxHCC.js">
+  <link rel="stylesheet" crossorigin href="./assets/look-B1J5ibA5.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -13,49 +19,36 @@
 
   <div id="loader">
     <div class="loader-box">
-      <div class="loader-title">Loading the tower</div>
+      <div class="loader-title">Stacks 01 &middot; Tower</div>
       <div class="bar"><div id="bar-fill"></div></div>
       <div id="loader-pct">0 %</div>
     </div>
   </div>
 
-  <aside id="captions">
-    <section class="cap" data-chapter="ground">
-      <h2>Ground</h2>
-      <p>A soft basement block four metres under a crisp ground plate, carried on one core column.</p>
-    </section>
-    <section class="cap" data-chapter="services">
-      <h2>Services</h2>
-      <p>A lift core rises through the plate; water, sewage, power and data come in from the street and gather in one riser beside it.</p>
-    </section>
-    <section class="cap" data-chapter="core">
-      <h2>Core</h2>
-      <p>Six soft hollow blocks stacked from the ground up, each arriving with its glass, doors, ramps and balconies.</p>
-    </section>
-    <section class="cap" data-chapter="structure">
-      <h2>Structure</h2>
-      <p>A steel pipe truss stands around the core, set out on the grid of the facade holes.</p>
-    </section>
-    <section class="cap" data-chapter="skin">
-      <h2>Skin</h2>
-      <p>The perforated facades hang on the truss, and the roof goes on last.</p>
-    </section>
-    <section class="cap" data-chapter="assembled">
-      <h2>Assembled</h2>
-      <p>Everything closes in: the facades, the roof and the ramps come back to their places. Click left or right to turn the tower.</p>
-    </section>
+  <div id="brand"><b>Stacks 01</b><span>Tower</span></div>
+  <a id="to-drawings" href="drawings.html">Section</a>
+
+  <header id="intro"><h1></h1><p></p></header>
+  <aside id="caption" aria-live="polite">
+    <div class="no"></div>
+    <h2></h2>
+    <p></p>
+    <div class="data"></div>
+    <a class="more" href="drawings.html">See the section</a>
   </aside>
 
-  <div id="hint">scroll or use the arrow keys</div>
+  <div id="hint">scroll, swipe or use the arrow keys</div>
   <nav id="turn">
     <button id="turn-left" aria-label="Turn the tower left">&#9664;</button>
     <span>turn</span>
     <button id="turn-right" aria-label="Turn the tower right">&#9654;</button>
   </nav>
+  <nav id="rail" aria-label="Steps"></nav>
   <nav id="steps">
     <button id="step-prev" aria-label="Previous step">&#9650;</button>
     <span id="step-count"></span>
     <button id="step-next" aria-label="Next step">&#9660;</button>
-  </nav>
+  </nav>
+  <div id="film"></div>
 </body>
 </html>
